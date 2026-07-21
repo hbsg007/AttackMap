@@ -1,0 +1,16 @@
+# Local one-command stack. For production, the API image deploys to AWS
+# (ECS/Fargate or App Runner) and the frontend to S3+CloudFront or Amplify.
+version: "3.9"
+services:
+  api:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me}
+      - ATTACKMAP_DB=/app/data/attackmap.db
+    volumes:
+      - api_data:/app/data
+volumes:
+  api_data:
